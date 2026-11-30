@@ -137,11 +137,13 @@ window.renderStackedBarChart = (function () {
     });
 
     // 3. Bar Layout & Dimensions
-    const barWidth = Math.min(130, Math.max(70, (plotWidth - 140) / 2));
-    const spacing = (plotWidth - 2 * barWidth) / 3;
+    const barGap = isMobile ? 32 : 48;
+    const barWidth = isMobile ? 100 : 130;
+    const barsTotalWidth = 2 * barWidth + barGap;
+    const barsStartX = margin.left + (plotWidth - barsTotalWidth) / 2;
     const barXs = [
-      margin.left + spacing,
-      margin.left + spacing * 2 + barWidth
+      barsStartX,
+      barsStartX + barWidth + barGap
     ];
 
     const barsGroup = G20.svg('g', { class: 'bars-group' }, svg);
@@ -195,8 +197,7 @@ window.renderStackedBarChart = (function () {
           width: barWidth,
           height: Math.max(0, segHeight),
           fill: areaColor,
-          stroke: '#ffffff',
-          'stroke-width': 1.5,
+          stroke: 'none',
           rx: accumPercent + shareVal >= 99.9 ? 4 : 0,
           style: 'cursor: pointer;'
         }, barsGroup);
