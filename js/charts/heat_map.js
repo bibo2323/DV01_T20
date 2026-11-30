@@ -127,7 +127,6 @@ window.renderAgeShareHeatmap = (function () {
         const cellX = margin.left + ageIndex * cellWidth;
         const cellY = y;
         const cellColor = color(value);
-        const textColor = d3.lab(cellColor).l > 60 ? '#17333a' : '#ffffff';
         const cell = G20.svg('rect', {
           x: cellX,
           y: cellY,
@@ -144,7 +143,6 @@ window.renderAgeShareHeatmap = (function () {
           x: cellX + cellWidth / 2,
           y: cellY + cellHeight / 2 + 4,
           'text-anchor': 'middle',
-          fill: textColor,
           'pointer-events': 'none',
           class: 'heatmap-cell-label'
         }, svg);
